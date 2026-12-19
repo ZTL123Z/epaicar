@@ -20,7 +20,7 @@
 
 - **车端**：Ubuntu 18.04 + ROS Melodic（`source /opt/ros/melodic/setup.bash`），TensorRT 8.2、torch 1.10、DeepStream 6.0。
   车上唯一可用的运行栈是系统 `/usr/bin/python3`——其他 conda 环境的 numpy/cv2 会 `Illegal instruction`，脚本内置保护会自动换回系统 python。
-- **PC**：Windows + Python 虚拟环境，用于标定、数据清洗、训练、单测。
+- **PC**：Windows + Python 虚拟环境，用于标定、训练。
 - **目录约定**：`eprobot_start`、`eprobot_joy`、`e2e_deepLearing` 放在车上 `/home/epaicar/talos_ws/src/`；
   `DeepStream-Yolo` 在 `/opt/nvidia/deepstream/deepstream-6.0/sources/DeepStream-Yolo`。
 
@@ -181,12 +181,6 @@ python3 yolo_sing_publisher.py
 ## 启动巡线
 cd /home/epaicar/talos_ws/src/e2e_deepLearing
 python3 car_line.py
-```
-
-### 6.4 单测（PC）
-
-```python
-python -m unittest discover -s tests -v
 ```
 
 ## 7. 常见问题
