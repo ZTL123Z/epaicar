@@ -73,11 +73,9 @@ python3 datasetsTool/data_collect.py
 （`frames/` 160×120 透视彩色图、`masks/` 二值掩码、`labels.csv` 逐帧标签）。
 打舵要渐进画弧线，压线立即按 **q** 结束本段重录。
 
-### 3.4 清洗 + 生成数据列表
+### 3.4 生成数据列表
 
 ```bash
-python3 datasetsTool/clean_dataset.py          # 只看报告（找压线/丢线/标签毛刺帧）
-python3 datasetsTool/clean_dataset.py --apply  # 从列表里剔除坏帧（留 .bak）
 python3 datasetsTool/create_data_lists.py --split-by session   # 按 session 整段划分 train/val/test
 ```
 
@@ -193,8 +191,7 @@ python -m unittest discover -s tests -v
 
 ## 7. 常见问题
 
-- **巡线跑不正**：先查数据（`clean_dataset.py` / `eval_bands.py`），不要在车端继续加"整形"。
-- **压线帧多**：`clean_dataset.py` 报告里 `edge` 一栏即「线已贴边但标签还接近直行」的帧，确认后 `--apply` 剔除。
+- **巡线跑不正**：先查数据（`eval_bands.py`），不要在车端继续加"整形"。
 - **采集数据只有黑/白屏**：摄像头号不对，试 `--cam 1`。
 - **引擎必须在车上编**：绑定本机 GPU 与 TensorRT 版本，PC 上编出来的 `.engine` 不能用。
 - **`runs/`、`results/`、`data/` 不入库**：模型与采集数据都可由流程重建，见 `e2e_deepLearing/.gitignore`。
