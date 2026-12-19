@@ -1,0 +1,8 @@
+{
+  "yellow_lower": [18, 50, 150],
+  "yellow_upper": [40, 255, 255],
+  "red_lower1": [0, 80, 80],
+  "red_upper1": [15, 255, 255],
+  "red_lower2": [165, 80, 80],
+  "red_upper2": [180, 255, 255]
+}

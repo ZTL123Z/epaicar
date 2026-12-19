@@ -1,0 +1,11 @@
+pedestrian crossing
+slow down
+out slow down
+turn right
+red Light
+green Light
+turn left
+person
+warn
+turn side
+barricade

@@ -1,0 +1,20 @@
+# 保留的嵌套仓库历史（不纳入本仓库）
+.git_backup/
+**/.git_backup/
+
+# Python / IDE
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.idea/
+.vscode/
+
+# 采集数据与模型产物（e2e_deepLearing/.gitignore 也会忽略）
+data/
+runs/
+results/
+*.pth
+*.onnx
+*.engine
+*.tfevents.*

@@ -1,0 +1,19 @@
+<launch>
+
+	<node pkg="eprobot_joy" type="eprobot_joy_node" name="joy_controller" output="screen">
+		<param name="joystick_device"     type="string" value="/dev/input/js0"/>  
+		<param name="maxLinear_x"    type="double" value="0.15"/>
+		<param name="maxLinear_y"    type="double" value="0.1"/>
+		<param name="maxAngular_z"   type="double" value="1.2"/> 
+		<param name="joystick_mode"   type="int" value="2"/>
+		<!-- 调速按键编号：2026-12-14 板上实测（红灯亮模式）：加线速=8，减线速=6，加角速=9，减角速=7 -->
+		<!-- 2026-12-17 采集默认：线速 0.15=巡线速度（标签一致性），角速上限 1.2（半径12.5cm，防随手满舵压线） -->
+		<param name="btn_lin_up"     type="int" value="8"/>
+		<param name="btn_lin_down"   type="int" value="6"/>
+		<param name="btn_ang_up"     type="int" value="9"/>
+		<param name="btn_ang_down"   type="int" value="7"/>
+	</node>
+	
+</launch>
+
+
